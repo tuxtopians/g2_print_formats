@@ -20,6 +20,9 @@ TEMPLATE_PARTIALS = (
 	"g2_party_address.html",
 	"g2_items_footer.html",
 	"g2_items_footer_fz.html",
+	"g2_sales_order_items_footer.html",
+	"g2_fz_sales_order_items_footer.html",
+	"g2_tax_charge_rows.html",
 	"g2_delivery_note_items_footer.html",
 	"g2_fz_delivery_note_items_footer.html",
 	"g2_purchase_receipt_items_footer.html",
@@ -647,13 +650,19 @@ def remove_default_print_formats():
 def _read_compiled_template(filename: str) -> str:
 	"""Read a print template and inline shared partials for reliable PDF rendering."""
 	content = _read_template(filename)
-	for partial in TEMPLATE_PARTIALS:
-		partial_content = _read_template(partial)
-		if partial_content:
-			content = content.replace(
-				f'{{% include "templates/print_formats/{partial}" %}}',
-				partial_content,
-			)
+	# Nested includes (e.g. sales order footer → tax/charge rows) need extra passes.
+	for _ in range(len(TEMPLATE_PARTIALS) + 1):
+		updated = content
+		for partial in TEMPLATE_PARTIALS:
+			partial_content = _read_template(partial)
+			if partial_content:
+				updated = updated.replace(
+					f'{{% include "templates/print_formats/{partial}" %}}',
+					partial_content,
+				)
+		if updated == content:
+			break
+		content = updated
 	return content
 
 

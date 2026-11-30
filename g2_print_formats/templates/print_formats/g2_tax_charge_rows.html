@@ -1,0 +1,18 @@
+{% for tax in doc.taxes %}
+			<tr>
+				<td class="g2-total-label" style="color:#888888; padding:5px 0;">
+					<font color="#888888">
+						{{ tax.description or tax.account_head }}
+						{% if tax.rate %}
+							{% set _charge_desc = tax.description or "" %}
+							{% if "%" not in _charge_desc %}
+								({{ tax.rate | int if tax.rate == tax.rate | int else tax.rate }}%)
+							{% endif %}
+						{% endif %}
+					</font>
+				</td>
+				<td class="g2-total-value" style="color:#000000; padding:5px 0; text-align:right;">
+					<font color="#000000"><b>{{ tax.get_formatted("tax_amount", doc) }}</b></font>
+				</td>
+			</tr>
+{% endfor %}
