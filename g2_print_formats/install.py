@@ -22,6 +22,8 @@ TEMPLATE_PARTIALS = (
 	"g2_items_footer_fz.html",
 	"g2_sales_order_items_footer.html",
 	"g2_fz_sales_order_items_footer.html",
+	"g2_sales_invoice_items_footer.html",
+	"g2_fz_sales_invoice_items_footer.html",
 	"g2_tax_charge_rows.html",
 	"g2_delivery_note_items_footer.html",
 	"g2_fz_delivery_note_items_footer.html",
