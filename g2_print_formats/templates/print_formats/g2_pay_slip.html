@@ -7,7 +7,7 @@
 	{% set deductions = doc.deductions | rejectattr("do_not_include_in_total") | list %}
 	{% set row_count = [earnings | length, deductions | length, 1] | max %}
 	{% set currency = doc.currency or company_doc.default_currency or "AED" %}
-	{% set month_year = doc.start_date.strftime("%b / %Y") if doc.start_date else "" %}
+	{% set month_year = frappe.utils.formatdate(doc.start_date, "MMM / yyyy") if doc.start_date else "" %}
 	{% set date_of_joining = employee_doc.date_of_joining if employee_doc else None %}
 	{% set bank_name = doc.bank_name or (employee_doc.bank_name if employee_doc else None) %}
 	{% set bank_account_no = doc.bank_account_no or (employee_doc.bank_ac_no if employee_doc else None) %}
